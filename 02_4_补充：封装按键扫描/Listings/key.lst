@@ -1,0 +1,37 @@
+C51 COMPILER V9.54   KEY                                                                   05/28/2024 11:35:28 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE KEY
+OBJECT MODULE PLACED IN .\Objects\key.obj
+COMPILER INVOKED BY: D:\Program Files\keil5_C51\C51\BIN\C51.EXE key.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(
+                    -.\Listings\key.lst) TABS(2) OBJECT(.\Objects\key.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "key.h"
+   3          #include "delay.h"
+   4          
+   5          unsigned char Key_Scan(void)
+   6          {
+   7   1        unsigned char Key_Val=0;
+   8   1        if(P3_1==0){Delay1ms(20);while(P3_1==0);Delay1ms(20);Key_Val=1;}
+   9   1        if(P3_0==0){Delay1ms(20);while(P3_0==0);Delay1ms(20);Key_Val=2;}
+  10   1        if(P3_2==0){Delay1ms(20);while(P3_2==0);Delay1ms(20);Key_Val=3;}
+  11   1        if(P3_3==0){Delay1ms(20);while(P3_3==0);Delay1ms(20);Key_Val=4;}
+  12   1        return Key_Val;
+  13   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     97    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       1
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

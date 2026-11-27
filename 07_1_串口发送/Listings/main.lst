@@ -1,0 +1,59 @@
+C51 COMPILER V9.54   MAIN                                                                  05/21/2024 11:26:41 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\Program Files\keil5_C51\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT
+                    -(.\Listings\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          
+   3          void Uart1_Init(void) //9600bps@11.0592MHz
+   4          {
+   5   1        PCON &= 0x7F;   //波特率不倍速
+   6   1      //  SCON = 0x50;    //8位数据,可变波特率 0101 0000
+   7   1        SCON = 0x40;    //8位数据,可变波特率 0100 0000
+   8   1      //  AUXR &= 0xBF;   //定时器时钟12T模式
+   9   1      //  AUXR &= 0xFE;   //串口1选择定时器1为波特率发生器
+  10   1        TMOD &= 0x0F;   //设置定时器模式
+  11   1        TMOD |= 0x20;   //设置定时器模式 0010 0000
+  12   1        TL1 = 0xFD;     //设置定时初始值
+  13   1        TH1 = 0xFD;     //设置定时重载值
+  14   1        ET1 = 0;      //禁止定时器中断
+  15   1        TR1 = 1;      //定时器1开始计时
+  16   1      }
+  17          
+  18          
+  19          void UART_SendByte(unsigned char Byte)
+  20          {
+  21   1        SBUF=Byte;
+  22   1        while(TI==0);
+  23   1        TI=0;
+  24   1      }
+  25          
+  26          void main()
+  27          {
+  28   1        Uart1_Init();
+  29   1        UART_SendByte(0xAA);
+  30   1        while(1)
+  31   1        {
+  32   2          
+  33   2        }
+  34   1      }
+  35          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     41    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

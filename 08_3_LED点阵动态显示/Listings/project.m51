@@ -1,0 +1,180 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        05/24/2024  10:11:53  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+D:\PROGRAM FILES\KEIL5_C51\C51\BIN\BL51.EXE .\Objects\main.obj, .\Objects\delay.obj, .\Objects\MxLED.obj TO .\Objects\pr
+>> oject PRINT (.\Listings\project.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\main.obj (MAIN)
+  .\Objects\delay.obj (DELAY)
+  .\Objects\MxLED.obj (MXLED)
+  D:\PROGRAM FILES\KEIL5_C51\C51\LIB\C51S.LIB (?C_STARTUP)
+  D:\PROGRAM FILES\KEIL5_C51\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  .\Objects\project (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0010H     UNIT         ?DT?MAIN
+            DATA    0018H     0003H     UNIT         _DATA_GROUP_
+            IDATA   001BH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     008CH     UNIT         ?C_C51STARTUP
+            CODE    008FH     0039H     UNIT         ?PR?MAIN?MAIN
+            CODE    00C8H     002DH     UNIT         ?PR?_MXLED_WRITEBYTE?MXLED
+            CODE    00F5H     0024H     UNIT         ?PR?_MXLED_SHOWCOLUMN?MXLED
+            CODE    0119H     0016H     UNIT         ?PR?_DELAY1MS?DELAY
+            CODE    012FH     0013H     UNIT         ?C_INITSEG
+            CODE    0142H     0005H     UNIT         ?PR?MXLED_INIT?MXLED
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\project (MAIN)
+
+
+SEGMENT                               DATA_GROUP 
+  +--> CALLED SEGMENT               START    LENGTH
+---------------------------------------------------
+?C_C51STARTUP                       -----    -----
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN                       0018H    0003H
+  +--> ?PR?MXLED_INIT?MXLED
+  +--> ?PR?_MXLED_SHOWCOLUMN?MXLED
+
+?PR?_MXLED_SHOWCOLUMN?MXLED         -----    -----
+  +--> ?PR?_MXLED_WRITEBYTE?MXLED
+  +--> ?PR?_DELAY1MS?DELAY
+
+BL51 BANKED LINKER/LOCATER V6.22                                                      05/24/2024  10:11:53  PAGE 2
+
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\project (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:008FH         PUBLIC        main
+  D:0008H         PUBLIC        MxLED_buf
+  -------         PROC          MAIN
+  -------         DO            
+  D:0018H         SYMBOL        i
+  D:0019H         SYMBOL        count
+  D:001AH         SYMBOL        offset
+  -------         ENDDO         
+  C:008FH         LINE#         11
+  C:008FH         LINE#         12
+  C:008FH         LINE#         14
+  C:0092H         LINE#         16
+  C:0092H         LINE#         17
+  C:0092H         LINE#         18
+  C:0095H         LINE#         19
+  C:0095H         LINE#         20
+  C:00A3H         LINE#         21
+  C:00ACH         LINE#         22
+  C:00AEH         LINE#         24
+  C:00B5H         LINE#         25
+  C:00B5H         LINE#         26
+  C:00B8H         LINE#         27
+  C:00BEH         LINE#         28
+  C:00C3H         LINE#         29
+  C:00C3H         LINE#         30
+  C:00C6H         LINE#         31
+  C:00C6H         LINE#         32
+  C:00C6H         LINE#         34
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        DELAY
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:0119H         PUBLIC        _Delay1ms
+  -------         PROC          _DELAY1MS
+  D:0006H         SYMBOL        xms
+  -------         DO            
+  D:0005H         SYMBOL        i
+  D:0004H         SYMBOL        j
+  -------         ENDDO         
+  C:0119H         LINE#         5
+  C:0119H         LINE#         6
+  C:0119H         LINE#         8
+  C:0123H         LINE#         9
+  C:0123H         LINE#         10
+  C:0124H         LINE#         11
+  C:0126H         LINE#         12
+  C:0128H         LINE#         14
+BL51 BANKED LINKER/LOCATER V6.22                                                      05/24/2024  10:11:53  PAGE 3
+
+
+  C:0128H         LINE#         15
+  C:012AH         LINE#         16
+  C:012CH         LINE#         17
+  C:012EH         LINE#         18
+  -------         ENDPROC       _DELAY1MS
+  -------         ENDMOD        DELAY
+
+  -------         MODULE        MXLED
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:00B0H         PUBLIC        P3
+  C:0142H         PUBLIC        MxLED_Init
+  C:00F5H         PUBLIC        _MxLED_ShowColumn
+  C:00C8H         PUBLIC        _MxLED_WriteByte
+  B:00B0H.5       PUBLIC        RCK
+  B:00B0H.6       PUBLIC        SCK
+  B:00B0H.4       PUBLIC        SER
+  -------         PROC          _MXLED_WRITEBYTE
+  D:0005H         SYMBOL        Byte
+  -------         DO            
+  D:0003H         SYMBOL        i
+  -------         ENDDO         
+  C:00C8H         LINE#         10
+  C:00CAH         LINE#         11
+  C:00CAH         LINE#         13
+  C:00CCH         LINE#         14
+  C:00CCH         LINE#         15
+  C:00E8H         LINE#         16
+  C:00EAH         LINE#         17
+  C:00ECH         LINE#         18
+  C:00F0H         LINE#         19
+  C:00F2H         LINE#         20
+  C:00F4H         LINE#         21
+  -------         ENDPROC       _MXLED_WRITEBYTE
+  -------         PROC          _MXLED_SHOWCOLUMN
+  D:0004H         SYMBOL        column
+  D:0006H         SYMBOL        ucmxled
+  C:00F5H         LINE#         25
+  C:00F9H         LINE#         26
+  C:00F9H         LINE#         27
+  C:00FEH         LINE#         28
+  C:010EH         LINE#         29
+  C:0115H         LINE#         30
+  C:0118H         LINE#         31
+  -------         ENDPROC       _MXLED_SHOWCOLUMN
+  -------         PROC          MXLED_INIT
+  C:0142H         LINE#         33
+  C:0142H         LINE#         34
+  C:0142H         LINE#         35
+  C:0144H         LINE#         36
+  C:0146H         LINE#         37
+  -------         ENDPROC       MXLED_INIT
+  -------         ENDMOD        MXLED
+
+Program Size: data=28.0 xdata=0 code=327
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

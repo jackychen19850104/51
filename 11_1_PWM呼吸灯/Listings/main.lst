@@ -1,0 +1,76 @@
+C51 COMPILER V9.54   MAIN                                                                  05/28/2024 15:55:45 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\Program Files\keil5_C51\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT
+                    -(.\Listings\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "key.h"
+   3          unsigned char count,compare=0;
+   4          unsigned char key_val;
+   5          sbit LED1=P2^0;
+   6          sbit LED2=P2^1;
+   7          
+   8          void Timer0_Init(void)    //100微秒@11.0592MHz
+   9          {
+  10   1        //AUXR &= 0x7F;     //定时器时钟12T模式
+  11   1        TMOD &= 0xF0;     //设置定时器模式
+  12   1        TMOD |= 0x01;     //设置定时器模式
+  13   1        TL0 = 0xA4;       //设置定时初始值
+  14   1        TH0 = 0xFF;       //设置定时初始值
+  15   1        TF0 = 0;        //清除TF0标志
+  16   1        TR0 = 1;        //定时器0开始计时
+  17   1        ET0 = 1;        //使能定时器0中断
+  18   1        EA = 1;//使能中断
+  19   1        PT0 = 0;//中断优先级
+  20   1      }
+  21          
+  22          void main()
+  23          {
+  24   1        Timer0_Init();
+  25   1        while(1)
+  26   1        {
+  27   2          key_val=Key_Scan();
+  28   2          if(key_val==1)
+  29   2          {
+  30   3            compare+=20;
+  31   3            if(compare>=100) compare=0;
+  32   3          }
+  33   2        }
+  34   1      }
+  35          
+  36          void Timer0_Isr(void) interrupt 1
+  37          {
+  38   1        TL0 = 0xA4;       //设置定时初始值
+  39   1        TH0 = 0xFF;       //设置定时初始值
+  40   1        count++;//每隔100us自动加一
+  41   1        if(count>=100) count=0;
+  42   1        if(count<compare)
+  43   1        {
+  44   2          LED1=0;
+  45   2        }
+  46   1        else
+  47   1        {
+  48   2          LED1=1;
+  49   2        }
+  50   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     92    ----
+C51 COMPILER V9.54   MAIN                                                                  05/28/2024 15:55:45 PAGE 2   
+
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      3    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

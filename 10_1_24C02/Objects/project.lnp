@@ -1,0 +1,6 @@
+".\Objects\main.obj",
+".\Objects\i2c.obj",
+".\Objects\LCD1602.obj",
+".\Objects\delay.obj" 
+TO ".\Objects\project" 
+PRINT(".\Listings\project.m51") RAMSIZE(256) 

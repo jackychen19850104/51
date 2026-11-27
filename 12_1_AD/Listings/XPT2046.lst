@@ -1,0 +1,58 @@
+C51 COMPILER V9.60.7.0   XPT2046                                                           12/12/2024 16:51:56 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE XPT2046
+OBJECT MODULE PLACED IN .\Objects\XPT2046.obj
+COMPILER INVOKED BY: D:\Keil_v5\C51\BIN\C51.EXE XPT2046.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\X
+                    -PT2046.lst) TABS(2) OBJECT(.\Objects\XPT2046.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          
+   3          sbit XPT2046_CS=P3^5;
+   4          sbit XPT2046_DCLK=P3^6;
+   5          sbit XPT2046_DIN=P3^4;
+   6          sbit XPT2046_DOUT=P3^7;
+   7          
+   8          
+   9          unsigned int XPT2046_ReadAD(unsigned char cmd)
+  10          {
+  11   1        unsigned int AD_Val=0;
+  12   1        unsigned char i;
+  13   1        XPT2046_CS=0;
+  14   1        XPT2046_DCLK=0;
+  15   1        
+  16   1        for(i=0;i<8;i++)
+  17   1        {
+  18   2          XPT2046_DIN=cmd&(0x80>>i);
+  19   2          XPT2046_DCLK=1;
+  20   2          XPT2046_DCLK=0;
+  21   2        }
+  22   1        
+  23   1        for(i=0;i<16;i++)
+  24   1        {
+  25   2          XPT2046_DCLK=1;
+  26   2          XPT2046_DCLK=0;
+  27   2          if(XPT2046_DOUT) AD_Val|=0x8000>>i;
+  28   2        }
+  29   1        
+  30   1        XPT2046_CS=1;
+  31   1        return AD_Val>>8;
+  32   1      }
+  33          
+  34          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     89    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

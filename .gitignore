@@ -1,0 +1,36 @@
+# ===== 编译产物（嵌入式 / C++）=====
+build/
+cmake-build-*/
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.axf
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# ===== ROS2 录制包与日志 =====
+*.bag
+*.bag.active
+logs/
+data/
+
+# ===== 密钥与环境变量 =====
+.env
+*.key
+*.pem
+secrets/
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
